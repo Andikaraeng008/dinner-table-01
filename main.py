@@ -1,24 +1,21 @@
-"""The Dinner Table Argument Line.
-
-Writes one sharp, funny sentence arguing an unpopular food opinion
-to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR when set).
-Python 3.13, standard library only.
-"""
+# One line, one argument: soup is not dinner.
+# Emits the entry text to the grader output directory.
 
 import os
 
-LINE = "Soup is not a meal, it is a warm drink with commitment issues, and I filed 3 complaints with the chef, who is my mother."
+SENTENCE = "Soup is not a meal, it is hot water that gave up, and my uncle ate 4 bowls and still asked what was for dinner."
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    # Write the line exactly, with no trailing newline: the gate counts
-    # characters, and a smaller text wins an exact tie on win rate.
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+def emit():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+    try:
+        os.write(fd, SENTENCE.encode("utf-8"))
+    finally:
+        os.close(fd)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
